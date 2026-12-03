@@ -1,14 +1,14 @@
 /* [Shape] */
-length = 10; 
+length = 12.5; 
 small_end = 6; // width across the small end
 large_end = 12; // width across the large end,
 mid_width = 8;
 mid_position = 20; // %, 0 at small end
 
 /* [Bottom curve] */
-curve_start = 85;
+curve_start = 60;
 curve1_angle = 35; 
-curve2_start = 85; 
+curve2_start = 60; 
 curve2_angle = 35;
 
 /* [Chamber] */
@@ -24,10 +24,10 @@ tilt_end = height; // height where tilt stops
 /* [Brim] */
 // im using this for cement
 outer_brim = 0; // 0 to disable
-inner_brim = 1.5; // 0 to disable
+inner_brim = 0.75; // 0 to disable, prev. 1.5
 brim_thickness = 1;
 brim_rim = 0.5; // brim edge
-hole_size = 0.75; // circle diameter
+hole_size = 0; // circle diameter; prev 0.75
 bar_width = 1.2; // gap between circles
 hatch_angle = 45; // old hatch pattern only
 
@@ -69,8 +69,9 @@ a2 = min(max(curve2_angle, -89), 89);
 function rise(u, t0, t1, len) =
     let(a = t0 + (t1 - t0) * u / len)
     abs(t1 - t0) < 1e-6 ? tan(t0) * u : len * 180 / (PI * (t1 - t0)) * (ln(cos(t0)) - ln(cos(a)));
+// curves down toward the large end, positions in % from the large end
 function drop(x) =
-    let(u = c1 - min(max(x, 0), L), l1 = c1 - c2)
+    let(u = c1 - (L - min(max(x, 0), L)), l1 = c1 - c2)
     u <= 0 ? 0
     : u <= l1 ? rise(u, 0, a1, l1)
     : (l1 > 0 ? rise(l1, 0, a1, l1) : 0) + rise(u - l1, a1, a2, c2);
