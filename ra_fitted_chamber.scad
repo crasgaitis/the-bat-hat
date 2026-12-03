@@ -1,7 +1,3 @@
-// skeleton version
-// indent for headpost,  6mm width
-// step with holes
-
 /* [Shape] */
 length = 12.5; 
 small_end = 6; // width across the small end
@@ -11,8 +7,6 @@ mid_position = 20; // %, 0 at small end
 
 /* [Skull] */
 // the bottom is carved from the skull surface stored at the end of this file
-// the small end sits on the skull midline at front_x, the base runs back along the midline and tilts to lie on the bone
-// heights are measured from the highest point of bone under the base
 front_x = 0; // x on the skull map, snout is +y, about -3 to 5 keeps default size on the cranium
 show_skull = false; 
 skull_file = "ra_skull.stl";
