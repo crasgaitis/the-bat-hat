@@ -9,7 +9,7 @@ lip    = 100;   // inward hook length
 windows = true;
 win_w   = 100;
 win_h   = 100;
-win_z   = 50;   // from bottom
+win_z   = 20;   // from bottom
 win_d   = 50;   // depth into wall
 win_gap = 100;
 
